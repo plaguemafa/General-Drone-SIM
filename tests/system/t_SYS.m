@@ -15,7 +15,7 @@ classdef t_SYS < matlab.unittest.TestCase
             evalin('base', 'QuadX_Flight_Sim_Init;');
             load_system('QuadX_Flight_Sim');
             tc.P = QX_LoadParams();
-            tc.Base = t_SYS.simRun(Simulink.SimulationInput('QuadX_Flight_Sim'));
+            tc.Base = t_SYS.simRun(t_SYS.si());
         end
     end
 
@@ -117,7 +117,8 @@ classdef t_SYS < matlab.unittest.TestCase
 
     methods (Static, Access = private)
         function s = si()
-            s = Simulink.SimulationInput('QuadX_Flight_Sim');
+            % 批量验收关闭三维航迹显示（可视化不影响闭环，见 t_VIZ）
+            s = Simulink.SimulationInput('QuadX_Flight_Sim').setVariable('Viz_Enable', 0);
         end
 
         function r = simRun(s)

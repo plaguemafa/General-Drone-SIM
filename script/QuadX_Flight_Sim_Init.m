@@ -12,13 +12,17 @@
 %                                               ——————opus 20261203
 % =====================================================================
 %%
+% close all;
+% clc;
+% clear all;
+
 tmp_root = fileparts(fileparts(mfilename('fullpath')));    % 工程根目录
 
 %% 仿真控制（沿用模板平铺变量名）
 Sim_T       = 60;          % 仿真时长 s
 Sample_time = 0.002;       % 基础步长 s（被控对象积分步长、角速率环周期）
 Log_Ts      = 0.01;        % 记录周期 s
-Viz_Enable  = 0;           % 三维可视化变体开关 1:开 0:关（批量测试时关闭）
+Viz_Enable  = 1;           % 三维可视化变体开关 1:开（三维航迹显示）0:关（批量测试时关闭以提速）
 
 %% 被控对象参数
 QuadData_Init
@@ -79,6 +83,8 @@ Viz.StpAlignR     = eye(3);                 % STP 坐标到机体 FRD 的对齐�
 Viz.StpAlignT     = [0, 0, 0];              % STP 坐标到机体 FRD 的对齐平移 m
 Viz.PropSpinScale = 0.02;                   % 桨叶显示转速比例
 Viz.FilterTau     = 0.005;                  % 运动输入二阶滤波时间常数 s
+Viz.Path.Ts         = 0.05;                 % 三维航迹显示刷新周期 s
+Viz.Path.PointEvery = 0.2;                  % 航迹点时间间隔 s（点的疏密反映速度）
 
 %% 总线定义
 QuadStateBus = localMakeBus('四旋翼真值状态（PLANT -> NAV / VIZ / LOG）', { ...
